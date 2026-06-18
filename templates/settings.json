@@ -1,0 +1,24 @@
+{
+  "$comment": "Permission settings for the build. DEFAULT IS 'bypassPermissions' — zero prompts: the agent runs ANY command or MCP tool without asking. This is intentional for a hands-off build, but it means FULL TRUST: only use this in a DEDICATED, DISPOSABLE repo that holds nothing sensitive. The three human gates (scope/design/launch) still fire in every mode — they are Claude asking you a question, not permission dialogs. NOTE: under bypassPermissions the allow/deny lists below are INACTIVE. To restore a real safety boundary instead, change defaultMode to 'acceptEdits' — then file edits are auto-approved, the read-only allow list takes effect, the deny rules apply, and every execute/deploy/seed/write step PROMPTS (that friction is the boundary working). Why not a broad allow-list as a middle ground: prefix rules are leaky (find -exec, node -e, npm/npx run scripts, git -c/hooks, curl -o, tar/unzip, cp/mv all run code or write files), so a broad Bash(cmd:*) allow-list is effectively the same full trust as bypass — there is no low-friction option that is also a real boundary.",
+  "permissions": {
+    "defaultMode": "bypassPermissions",
+    "allow": [
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(wc:*)",
+      "Bash(rg:*)",
+      "Bash(grep:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(npm ls:*)"
+    ],
+    "deny": [
+      "Bash(rm:*)",
+      "Bash(find:*)"
+    ]
+  }
+}
