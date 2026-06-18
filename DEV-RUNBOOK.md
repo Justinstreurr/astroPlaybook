@@ -29,7 +29,7 @@ on how many pages the site has.
 4. **Cursor** installed, and a **Claude** login.
 5. **Git access to the playbook repo.** `git` installed, and the `gh` CLI logged in
    (`gh auth status`) with read access to the private playbook repo
-   `<ORG>/astro-sanity-playbook`. The playbook is cloned into each project at a pinned release
+   `schurq-dave/astro-sanity-playbook`. The playbook is cloned into each project at a pinned release
    tag — no Google Drive, no manual copying. The website project is its own folder; the playbook
    is just cloned into `docs/astro-sanity/`.
 
@@ -103,13 +103,13 @@ Then file edits are auto-approved but **every execute/deploy/seed step prompts**
 ### A5 · Clone the playbook (pinned tag) and install it (just paste this)
 
 Claude clones the playbook repo at a **pinned release tag** into the project — deterministic, no
-Drive. Replace `<ORG>` and `<TAG>` with your repo org and the release tag you're building against.
+Drive. Replace `<TAG>` with the release tag you're building against (current: `v1.0.0`).
 
 ```
 Clone the playbook into this project at a pinned tag:
-  git clone --depth 1 --branch <TAG> https://github.com/<ORG>/astro-sanity-playbook.git docs/astro-sanity
+  git clone --depth 1 --branch <TAG> https://github.com/schurq-dave/astro-sanity-playbook.git docs/astro-sanity
   rm -rf docs/astro-sanity/.git
-(If the repo is private and the clone fails on auth, use: gh repo clone <ORG>/astro-sanity-playbook docs/astro-sanity -- --depth 1 --branch <TAG>.)
+(If the repo is private and the clone fails on auth, use: gh repo clone schurq-dave/astro-sanity-playbook docs/astro-sanity -- --depth 1 --branch <TAG>.)
 Confirm docs/astro-sanity/master-prompt.md and docs/astro-sanity/templates/ exist.
 
 Record the playbook tag <TAG> and commit SHA in docs/astro-sanity/BUILD-STATE.md (Project section).
