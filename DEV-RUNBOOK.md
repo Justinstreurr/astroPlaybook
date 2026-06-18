@@ -103,16 +103,16 @@ Then file edits are auto-approved but **every execute/deploy/seed step prompts**
 ### A5 · Clone the playbook (pinned tag) and install it (just paste this)
 
 Claude clones the playbook repo at a **pinned release tag** into the project — deterministic, no
-Drive. Replace `<TAG>` with the release tag you're building against (current: `v1.0.0`).
+Drive. It pins release tag `v1.0.0` (change to a later tag when one exists).
 
 ```
 Clone the playbook into this project at a pinned tag:
-  git clone --depth 1 --branch <TAG> https://github.com/schurq-dave/astro-sanity-playbook.git docs/astro-sanity
+  git clone --depth 1 --branch v1.0.0 https://github.com/schurq-dave/astro-sanity-playbook.git docs/astro-sanity
   rm -rf docs/astro-sanity/.git
-(If the repo is private and the clone fails on auth, use: gh repo clone schurq-dave/astro-sanity-playbook docs/astro-sanity -- --depth 1 --branch <TAG>.)
+(If the repo is private and the clone fails on auth, use: gh repo clone schurq-dave/astro-sanity-playbook docs/astro-sanity -- --depth 1 --branch v1.0.0.)
 Confirm docs/astro-sanity/master-prompt.md and docs/astro-sanity/templates/ exist.
 
-Record the playbook tag <TAG> and commit SHA in docs/astro-sanity/BUILD-STATE.md (Project section).
+Record the playbook tag v1.0.0 and commit SHA in docs/astro-sanity/BUILD-STATE.md (Project section).
 
 Then create a CLAUDE.md in the project root instructing every future session to build strictly
 per docs/astro-sanity/master-prompt.md: follow its STANDING RULES and NEVER list; use the
@@ -129,7 +129,7 @@ Also set up the automation: copy docs/astro-sanity/templates/settings.json to
 confirm the .claude files are in place.
 ```
 
-✅ **Worked when:** Claude reports `docs/astro-sanity/` exists (cloned at `<TAG>`), shows you the
+✅ **Worked when:** Claude reports `docs/astro-sanity/` exists (cloned at `v1.0.0`), shows you the
 `CLAUDE.md`, and confirms `.claude/settings.json` + `.claude/commands/build-site.md` are in place.
 **Setup done.** (Permissions: `settings.json` ships `bypassPermissions` — restart `claude` once so
 a fresh session loads it; see A4.)
@@ -415,7 +415,7 @@ automatic blockers.
   or you didn't accept the trust dialog. Fix: in the terminal run
   `npm install -g @anthropic-ai/claude-code@latest`, start `claude` again, accept the dialog.
 - *The playbook clone fails* → usually auth or a bad tag. Check `gh auth status` (you need read
-  access to the private repo), confirm the `<TAG>` exists (`git ls-remote --tags <repo-url>`), and
+  access to the private repo), confirm the tag exists (`git ls-remote --tags <repo-url>`), and
   retry the `gh repo clone` form in A5. The build is reproducible against whatever tag you cloned —
   it's recorded in `BUILD-STATE.md`.
 - *Claude can't create the Sanity project* → Sanity MCP not connected. Provision manually at
