@@ -12,7 +12,9 @@ against the exact playbook version that built it.
   the Werkwijze), because `master-prompt.md`/`build-site.command.md` only exist *after* the clone.
 
 The playbook (this repo) is machine-consumed; the human **process docs** (Proceshandboek, SOP,
-Werkwijze) live in Google Docs and only *link* here. Key files:
+Werkwijze) originate in Google Docs. This fork keeps exported copies in [`process-docs/`](./process-docs/)
+so the repo is self-contained — see [`process-docs/INDEX.md`](./process-docs/INDEX.md) for links to the
+originals, and [`SETUP.md`](./SETUP.md) for running this playbook from your own account. Key files:
 
 ## How a project starts
 

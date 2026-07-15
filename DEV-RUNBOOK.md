@@ -28,8 +28,8 @@ on how many pages the site has.
 3. **A Sanity account** you can log into (you'll create the project during the build).
 4. **Cursor** installed, and a **Claude** login.
 5. **Git access to the playbook repo.** `git` installed, and the `gh` CLI logged in
-   (`gh auth status`) with read access to the private playbook repo
-   `schurq-dave/astro-sanity-playbook`. The playbook is cloned into each project at a pinned release
+   (`gh auth status`) with read access to the playbook repo
+   `Justinstreurr/astroPlaybook`. The playbook is cloned into each project at a pinned release
    tag — no Google Drive, no manual copying. The website project is its own folder; the playbook
    is just cloned into `docs/astro-sanity/`.
 
@@ -103,16 +103,16 @@ Then file edits are auto-approved but **every execute/deploy/seed step prompts**
 ### A5 · Clone the playbook (pinned tag) and install it (just paste this)
 
 Claude clones the playbook repo at a **pinned release tag** into the project — deterministic, no
-Drive. It pins release tag `v1.0.0` (change to a later tag when one exists).
+Drive. It pins release tag `v1.1.0` (change to a later tag when one exists).
 
 ```
 Clone the playbook into this project at a pinned tag:
-  git clone --depth 1 --branch v1.0.0 https://github.com/schurq-dave/astro-sanity-playbook.git docs/astro-sanity
+  git clone --depth 1 --branch v1.1.0 https://github.com/Justinstreurr/astroPlaybook.git docs/astro-sanity
   rm -rf docs/astro-sanity/.git
-(If the repo is private and the clone fails on auth, use: gh repo clone schurq-dave/astro-sanity-playbook docs/astro-sanity -- --depth 1 --branch v1.0.0.)
+(If the repo is private and the clone fails on auth, use: gh repo clone Justinstreurr/astroPlaybook docs/astro-sanity -- --depth 1 --branch v1.1.0.)
 Confirm docs/astro-sanity/master-prompt.md and docs/astro-sanity/templates/ exist.
 
-Record the playbook tag v1.0.0 and commit SHA in docs/astro-sanity/BUILD-STATE.md (Project section).
+Record the playbook tag v1.1.0 and commit SHA in docs/astro-sanity/BUILD-STATE.md (Project section).
 
 Then create a CLAUDE.md in the project root instructing every future session to build strictly
 per docs/astro-sanity/master-prompt.md: follow its STANDING RULES and NEVER list; use the
@@ -129,7 +129,7 @@ Also set up the automation: copy docs/astro-sanity/templates/settings.json to
 confirm the .claude files are in place.
 ```
 
-✅ **Worked when:** Claude reports `docs/astro-sanity/` exists (cloned at `v1.0.0`), shows you the
+✅ **Worked when:** Claude reports `docs/astro-sanity/` exists (cloned at `v1.1.0`), shows you the
 `CLAUDE.md`, and confirms `.claude/settings.json` + `.claude/commands/build-site.md` are in place.
 **Setup done.** (Permissions: `settings.json` ships `bypassPermissions` — restart `claude` once so
 a fresh session loads it; see A4.)
